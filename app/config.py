@@ -10,7 +10,7 @@ load_dotenv()
 class Settings(BaseModel):
     groq_api_key: str = os.getenv("GROQ_API_KEY", "")
     llm_base_url: str = os.getenv("LLM_BASE_URL", "https://api.groq.com/openai/v1")
-    llm_model: str = os.getenv("LLM_MODEL", "openai/gpt-oss-120b")
+    llm_model: str = os.getenv("LLM_MODEL") or os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
     http_timeout: float = 12.0
 
 

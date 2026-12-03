@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YatraAI — LangGraph Travel Planner</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">NAMASKAR! Welcome to YatraAI Travel Planner</div>
+      <h1>YatraAI Travel Planner</h1>
+      <p>Plan personalized domestic and international trips from India with real-time weather, top landmarks, budget stays, and INR cost breakdowns.</p>
+    </header>
+
+    <main class="grid">
+      <form id="trip-form" class="card form-card">
+        <div class="row">
+          <label>
+            <span>Starting From (India)</span>
+            <input type="text" id="origin" name="origin_city" placeholder="e.g., Pune, Mumbai, Delhi" required />
+          </label>
+          <label>
+            <span>Destination</span>
+            <input type="text" id="destination" placeholder="e.g., Jaipur, Udaipur, Varkala" required />
+          </label>
+        </div>
+
+        <div class="row">
+          <label>
+            <span>Days</span>
+            <input type="number" id="days" name="days" placeholder="e.g., 4" min="1" max="31" required />
+          </label>
+          <label>
+            <span>Total Budget (INR)</span>
+            <input type="number" id="budget_inr" name="budget_inr" placeholder="e.g., 15000" min="1000" step="500" required />
+          </label>
+        </div>
+
+        <div class="row">
+          <label>
+            <span>Travel Style</span>
+            <select id="travel_style" name="travel_style">
+              <option value="Solo / Backpacker" selected>Solo / Backpacker</option>
+              <option value="Friends Group">Friends Group</option>
+              <option value="Couple">Couple</option>
+              <option value="Family">Family</option>
+            </select>
+          </label>
+          <label>
+            <span>Food Preference</span>
+            <select id="food_pref" name="food_pref">
+              <option value="Vegetarian" selected>Vegetarian</option>
+              <option value="Jain">Jain</option>
+              <option value="Non-Vegetarian">Non-Vegetarian</option>
+              <option value="Eggetarian">Eggetarian</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          <span>Interests &amp; Must-Dos</span>
+          <input type="text" id="interests" name="interests" placeholder="e.g., Affordable stays, scenic viewpoints, local food, heritage" />
+        </label>
+
+        <button type="submit" id="submit-btn">Generate</button>
+      </form>
+
+      <section class="card output-card">
+        <div class="output-top">
+          <div id="status-bar" class="status-bar hidden"></div>
+          <button type="button" id="copy-btn" class="copy-btn hidden" title="Copy itinerary markdown">Copy</button>
+        </div>
+        <div id="tools-badges" class="tools-badges"></div>
+        <article id="result" class="markdown-body">
+          <p class="placeholder">Fill out your trip details and click Generate.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Made by Suyog Yadav &bull; &copy; 2026 YatraAI Travel Planner. All rights reserved.</p>
+    </footer>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
